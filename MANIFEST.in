@@ -1,0 +1,18 @@
+include LICENSE
+include PATENT_NOTICE.md
+include CITATION.cff
+include README.md
+include pyproject.toml
+
+recursive-include calibration *.json README.md
+recursive-include larshNeuron/gpuExt *.cuh *.hip *.cpp *.sh *.bat *.py README.md
+
+global-exclude __pycache__
+global-exclude *.pyc
+global-exclude *.pyo
+global-exclude *.nbc
+global-exclude *.nbi
+global-exclude *.pyd
+global-exclude *.so
+global-exclude *.raw
+exclude RELEASE_CHECKLIST.md

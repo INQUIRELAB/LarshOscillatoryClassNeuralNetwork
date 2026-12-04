@@ -1,0 +1,53 @@
+cff-version: 1.2.0
+title: "larshNeuron: 8-Node Physical ODE Solver and Multi-Domain Neural Suite for the 13T+1C CMOS Larsh Neuron"
+message: "If you use this software in academic or research work, please cite the accompanying manuscript below and review LICENSE and PATENT_NOTICE.md."
+type: software
+version: "0.1.0"
+license: BSD-3-Clause
+authors:
+  - given-names: Logan
+    family-names: Larsh
+    affiliation: "The University of Oklahoma, School of Electrical and Computer Engineering"
+  - given-names: Sarah
+    family-names: Sharif
+    affiliation: "The University of Oklahoma, School of Electrical and Computer Engineering"
+  - given-names: Yaser Mike
+    family-names: Banad
+    email: "bana@ou.edu"
+    affiliation: "The University of Oklahoma, School of Electrical and Computer Engineering"
+keywords:
+  - neuromorphic computing
+  - FinFET
+  - CMOS neuron
+  - coupled oscillators
+  - multi-domain signal processing
+  - on-chip learning
+  - dynamical systems
+  - ODE solver
+  - oscillator Ising machine
+  - GPU acceleration
+abstract: >-
+  Open-source, parity-verified 8-node continuous physical ODE solver, unified
+  AMD ROCm HIP / NVIDIA CUDA acceleration extension, validation parity suite,
+  Spectre netlist templates, and multi-family neural benchmark framework for
+  the unmodified 13T+1C CMOS Larsh Neuron. Software copyright is licensed under
+  BSD-3-Clause (see LICENSE); no express or implied patent rights are granted
+  (see PATENT_NOTICE.md, University of Oklahoma Docket No. OU 2026-050,
+  U.S. Provisional Patent Application No. 63/984,485).
+preferred-citation:
+  type: article
+  title: "A 13-Transistor Multi-Domain CMOS Neuron for Gigahertz Computing and Online Learning"
+  authors:
+    - given-names: Logan
+      family-names: Larsh
+      affiliation: "The University of Oklahoma, School of Electrical and Computer Engineering"
+    - given-names: Sarah
+      family-names: Sharif
+      affiliation: "The University of Oklahoma, School of Electrical and Computer Engineering"
+    - given-names: Yaser Mike
+      family-names: Banad
+      email: "bana@ou.edu"
+      affiliation: "The University of Oklahoma, School of Electrical and Computer Engineering"
+  journal: "npj Unconventional Computing"
+  year: 2026
+  notes: "Manuscript submitted to npj Unconventional Computing (2026). Patent notice: see PATENT_NOTICE.md (OU Docket No. OU 2026-050)."
