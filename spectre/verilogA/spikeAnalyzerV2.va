@@ -1,0 +1,71 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 The Board of Regents of the University of Oklahoma
+// Software copyright license only; no express or implied patent rights granted.
+// See LICENSE and PATENT_NOTICE.md (OU Docket No. OU 2026-050).
+
+`include "disciplines.vams"
+`include "constants.vams"
+
+// Counts output spikes and integrates spike-gated energy over the full transient.
+// Output frequency is scaled in GHz (1.0 V = 1.0 GHz) to avoid numerical overflow.
+
+module spikeAnalyzerV2 (vin, vinStim, pwr, vdd, spikeCountOut, totalEnergyOut, freqOut);
+    input vin, vinStim, pwr, vdd;
+    output spikeCountOut, totalEnergyOut, freqOut;
+    voltage vin, vinStim, pwr, vdd, spikeCountOut, totalEnergyOut, freqOut;
+
+    // Detection thresholds normalized to VDD
+    parameter real vthFactor = 0.2 from (0:inf);
+    parameter real lowThFactor = 0.05 from (0:inf);
+    parameter real stimTh = 0.1 from (0:inf);
+
+    integer inSpike;
+    integer count;
+    real powerGated;
+    real stimActive;
+    real totalActiveTime;
+
+    analog begin
+        @(initial_step) begin
+            inSpike = 0;
+            count = 0;
+        end
+
+        @(cross(V(vin) - vthFactor * V(vdd), +1)) begin
+            if (inSpike == 0) begin
+                inSpike = 1;
+                count = count + 1;
+            end
+        end
+
+        @(cross(V(vin) - lowThFactor * V(vdd), -1)) begin
+            if (inSpike == 1) begin
+                inSpike = 0;
+            end
+        end
+
+        if (inSpike == 1) begin
+            powerGated = V(pwr);
+        end else begin
+            powerGated = 0;
+        end
+
+        if (V(vinStim) > stimTh) begin
+            stimActive = 1.0;
+        end else begin
+            stimActive = 0.0;
+        end
+
+        V(totalEnergyOut) <+ idt(powerGated);
+        V(spikeCountOut) <+ count;
+
+        // Evaluate idt unconditionally outside the branch for consistent state
+        totalActiveTime = idt(stimActive);
+
+        if (totalActiveTime > 1e-12) begin
+            V(freqOut) <+ (count / totalActiveTime) * 1e-9;
+        end else begin
+            V(freqOut) <+ 0;
+        end
+    end
+endmodule

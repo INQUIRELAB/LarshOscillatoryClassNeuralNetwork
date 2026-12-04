@@ -1,0 +1,254 @@
+{
+  "s2_verified_count": 10,
+  "s2_total_count": 10,
+  "sota_literature": [
+    {
+      "key": "romera2018vowel",
+      "query_id": "DOI:10.1038/s41586-018-0632-y",
+      "short": "Romera et al. (Nature 2018)",
+      "substrate": "4 coupled spin-torque nano-oscillators (STNOs)",
+      "benchmarks_reported": {
+        "spoken_vowels_7": "89% test (84.3% CV, Hillenbrand 7 vowels)"
+      },
+      "core_elements": "4 STNOs + external microwave mixer/source",
+      "energy_or_footprint": "mW-scale bias + external RF",
+      "onchip_learning": "Offline/outer-loop current tuning",
+      "notes": "Landmark coupled-oscillator vowel benchmark; single paradigm only.",
+      "s2_verification": {
+        "verified_s2": true,
+        "paperId": "217c62984469d884ed0bf61f9eac2a7e72bd27ab",
+        "title": "Vowel recognition with four coupled spin-torque nano-oscillators",
+        "year": 2017,
+        "venue": "Nature",
+        "citationCount": 562,
+        "first_author": "M. Romera",
+        "doi": "10.1038/s41586-018-0632-y"
+      }
+    },
+    {
+      "key": "yao2020memristor",
+      "query_id": "DOI:10.1038/s41586-020-1942-4",
+      "short": "Yao et al. (Nature 2020)",
+      "substrate": "8 x 2,048-cell 1T1R memristor CNN crossbars",
+      "benchmarks_reported": {
+        "mnist": "96.19% (5-layer mCNN, 10k test)"
+      },
+      "core_elements": "16,384 1T1R memristors (5-layer CNN)",
+      "energy_or_footprint": ">100x GPU energy efficiency (~11 TOPS/W)",
+      "onchip_learning": "Hybrid offline + last-layer FC fine-tune",
+      "notes": "Exotic HfOx memristor process; no native phase/Ising/temporal computing.",
+      "s2_verification": {
+        "verified_s2": true,
+        "paperId": "f16f46456b3d30f0911c8344687417178bc29bd0",
+        "title": "Fully hardware-implemented memristor convolutional neural network",
+        "year": 2020,
+        "venue": "Nature",
+        "citationCount": 2132,
+        "first_author": "P. Yao",
+        "doi": "10.1038/s41586-020-1942-4"
+      }
+    },
+    {
+      "key": "wright2022deep",
+      "query_id": "DOI:10.1038/s41586-021-04223-6",
+      "short": "Wright et al. (Nature 2022)",
+      "substrate": "Deep Physical Neural Networks (Optics / Electronics / Mechanics, PAT)",
+      "benchmarks_reported": {
+        "mnist": "87-97% (across mechanical/electronic/optical PNNs)",
+        "spoken_vowels_7": "93-96% (SHG optical PNN)"
+      },
+      "core_elements": "Benchtop optical/mechanical/analog-board layers",
+      "energy_or_footprint": "Benchtop lab setups (demonstration of PAT)",
+      "onchip_learning": "Physics-Aware Training (in-situ fwd, in-silico bwd)",
+      "notes": "Introduced PAT (our Alg. 9); requires digital backward pass.",
+      "s2_verification": {
+        "verified_s2": true,
+        "paperId": "8708abfc6a5d80c1d2bbd911677e2f8940040a4c",
+        "title": "Deep physical neural networks trained with backpropagation",
+        "year": 2021,
+        "venue": "Nature",
+        "citationCount": 831,
+        "first_author": "L. Wright",
+        "doi": "10.1038/s41586-021-04223-6"
+      }
+    },
+    {
+      "key": "mccaughan2023mgd",
+      "query_id": "DOI:10.1063/5.0157645",
+      "short": "McCaughan et al. (APL ML 2023)",
+      "substrate": "Model-Free Perturbative Hardware Neural Networks (MGD)",
+      "benchmarks_reported": {
+        "fashion_mnist": "~86-88% (CNN/MLP simulated MGD)",
+        "mnist": "~97.6% (simulated MGD)"
+      },
+      "core_elements": "General analog/superconducting hardware model",
+      "energy_or_footprint": "Perturbative hardware-agnostic",
+      "onchip_learning": "Multiplexed Gradient Descent (backprop-free live)",
+      "notes": "Inspired our 16nm FinFET FDM-MGD (Alg. 2 / M4) with <0.5% live distortion.",
+      "s2_verification": {
+        "verified_s2": true,
+        "paperId": "7e9db5a0ccd96230493010b53de9cf608cd9f920",
+        "title": "Multiplexed gradient descent: Fast online training of modern datasets on hardware neural networks without backpropagation",
+        "year": 2023,
+        "venue": "APL Machine Learning",
+        "citationCount": 23,
+        "first_author": "A. McCaughan",
+        "doi": "10.1063/5.0157645"
+      }
+    },
+    {
+      "key": "laydevant2024ising",
+      "query_id": "DOI:10.1038/s41467-024-46879-4",
+      "short": "Laydevant et al. (Nat. Commun. 2024)",
+      "substrate": "Ising Machine trained with Equilibrium Propagation (D-Wave + sim)",
+      "benchmarks_reported": {
+        "mnist": "~90% (D-Wave hardware) / ~97% (sim subset)"
+      },
+      "core_elements": "Cryogenic quantum annealer / Ising spins",
+      "energy_or_footprint": "Cryogenic D-Wave hardware (kW facility)",
+      "onchip_learning": "Equilibrium Propagation (physical free vs nudged)",
+      "notes": "Directly parallels our room-temp 16nm CMOS Larsh-OIM-EP (M5) & H2.",
+      "s2_verification": {
+        "verified_s2": true,
+        "paperId": "78fbb1295430680217ef0bccfc47aeb35fe9fd68",
+        "title": "Training an Ising machine with equilibrium propagation",
+        "year": 2023,
+        "venue": "Nature Communications",
+        "citationCount": 74,
+        "first_author": "J\u00e9r\u00e9mie Laydevant",
+        "doi": "10.1038/s41467-024-46879-4"
+      }
+    },
+    {
+      "key": "cilasun2025ising",
+      "query_id": "DOI:10.1038/s41928-025-01393-3",
+      "short": "Cilasun et al. (Nat. Electron. 2025)",
+      "substrate": "Coupled ring-oscillator Ising chip (65nm CMOS)",
+      "benchmarks_reported": {
+        "combinatorial": "Max-Cut / SAT combinatorial solver"
+      },
+      "core_elements": "Coupled CMOS ring oscillators + programmable couplers",
+      "energy_or_footprint": "Sub-mW per oscillator cluster",
+      "onchip_learning": "Combinatorial optimization only (no AI inference/learning)",
+      "notes": "Dedicated OIM silicon; cannot double as Mod-6/VSA/CFC/eDRAM AI processor.",
+      "s2_verification": {
+        "verified_s2": true,
+        "paperId": "39afed122c0c6e8df65dbeef69358595be8c9c9c",
+        "title": "A coupled-oscillator-based Ising chip for combinatorial optimization",
+        "year": 2025,
+        "venue": "Nature Electronics",
+        "citationCount": 48,
+        "first_author": "Husrev Cilasun",
+        "doi": "10.1038/s41928-025-01393-3"
+      }
+    },
+    {
+      "key": "gao2026wise",
+      "query_id": "DOI:10.1126/sciadv.adz0817",
+      "short": "Gao et al. (Sci. Adv. 2026)",
+      "substrate": "WISE RF In-Physics Computing (frequency-multiplexed wireless/RF)",
+      "benchmarks_reported": {
+        "mnist": "95.7% (SDR RF image test)",
+        "audio": "97.2%"
+      },
+      "core_elements": "RF mixers + wireless SDR transceiver",
+      "energy_or_footprint": "6.0 fJ/MAC (image) / 2.8 fJ/MAC (audio), 165.8 TOPS/W",
+      "onchip_learning": "Offline weights streamed via RF",
+      "notes": "Closest RF-multiplexed peer; our 13T cell integrates RF mixing + eDRAM + 15 capabilities on standard 16nm CMOS.",
+      "s2_verification": {
+        "verified_s2": true,
+        "paperId": "2c7559dec93554f7f41c9d6b74dca33a292e25b4",
+        "title": "Disaggregated machine learning via in-physics computing at radio frequency",
+        "year": 2026,
+        "venue": "Science Advances",
+        "citationCount": 9,
+        "first_author": "Zhi-Hui Gao",
+        "doi": "10.1126/sciadv.adz0817"
+      }
+    },
+    {
+      "key": "tunheim2025tsetlin",
+      "query_id": "DOI:10.1109/TCSI.2025.3586698",
+      "short": "Tunheim et al. (IEEE TCAS-I 2025)",
+      "substrate": "All-digital 65 nm CMOS Tsetlin Machine image accelerator",
+      "benchmarks_reported": {
+        "mnist": "97.42%",
+        "fashion_mnist": "84.54%"
+      },
+      "core_elements": "Full custom 65 nm digital TM accelerator (~100k+ gates)",
+      "energy_or_footprint": "8.6 nJ/frame (65 nm CMOS)",
+      "onchip_learning": "Offline/propositional clause evaluation accelerator",
+      "notes": "Verified CMOS benchmark reporting both MNIST (97.42%) & Fashion-MNIST (84.54%) at 8.6 nJ/frame.",
+      "s2_verification": {
+        "verified_s2": true,
+        "paperId": "16fb95586566bd430f8fae3d8a62036c29387f42",
+        "title": "An All-Digital 8.6-nJ/Frame 65-nm Tsetlin Machine Image Classification Accelerator",
+        "year": 2025,
+        "venue": "IEEE Transactions on Circuits and Systems Part 1: Regular Papers",
+        "citationCount": 10,
+        "first_author": "Svein Anders Tunheim",
+        "doi": "10.1109/TCSI.2025.3586698"
+      }
+    },
+    {
+      "key": "mannocci2026sram",
+      "query_id": "DOI:10.1038/s41928-025-01549-1",
+      "short": "Mannocci et al. (Nat. Electron. 2026)",
+      "substrate": "Fully integrated SRAM analog closed-loop IMC chip",
+      "benchmarks_reported": {
+        "linear_algebra": "Closed-loop matrix inversion, ODEs, Kalman filtering, inverse kinematics"
+      },
+      "core_elements": "Full custom SRAM analog IMC macro + on-chip op-amps",
+      "energy_or_footprint": "Integrated CMOS closed-loop analog IMC (near-fp32 precision)",
+      "onchip_learning": "Closed-loop linear-algebra / control solver",
+      "notes": "Latest integrated CMOS analog closed-loop IMC silicon reference (non-classification linear-algebra benchmark).",
+      "s2_verification": {
+        "verified_s2": true,
+        "paperId": "07af4dc7c49b6cf74a4f403fca4fce7d263901be",
+        "title": "A fully integrated analogue closed-loop in-memory computing accelerator based on static random-access memory",
+        "year": 2026,
+        "venue": "Nature Electronics",
+        "citationCount": 15,
+        "first_author": "P. Mannocci",
+        "doi": "10.1038/s41928-025-01549-1"
+      }
+    },
+    {
+      "key": "hinton2022ff",
+      "query_id": "ARXIV:2212.13345",
+      "short": "Hinton (arXiv 2022)",
+      "substrate": "Digital GPU Forward-Forward Algorithm (software reference)",
+      "benchmarks_reported": {
+        "mnist": "98.64% (4 x 2,000 ReLU units, 1.36% err)"
+      },
+      "core_elements": "8,000 digital fp32 neurons (millions of weights)",
+      "energy_or_footprint": "GPU digital power",
+      "onchip_learning": "Purely local positive/negative goodness (no backprop)",
+      "notes": "Software origin of our backprop-free 13T Larsh-SpectralFF (M6).",
+      "s2_verification": {
+        "verified_s2": true,
+        "paperId": "75e3475cf49caf1dbbcad526b0132b455dc88dd5",
+        "title": "The Forward-Forward Algorithm: Some Preliminary Investigations",
+        "year": 2022,
+        "venue": "arXiv.org",
+        "citationCount": 512,
+        "first_author": "Geoffrey E. Hinton",
+        "doi": "10.48550/arXiv.2212.13345"
+      }
+    }
+  ],
+  "mathematical_bounds": {
+    "n_macs_32_16_10": 672,
+    "core_fj_per_mac_0p60V_13T": 3.3350029912485875,
+    "core_fj_per_mac_0p75V_13T": 5.053164405386737,
+    "core_fj_per_mac_0p75V_26T": 10.106112666726583,
+    "core_tops_per_w_0p60V_13T": 599.6996120387954,
+    "core_tops_per_w_0p75V_26T": 197.90003000706793,
+    "ising_map_logodds_p25": 0.5493061443340549,
+    "ising_stroke_collapse_crit_J_over_h": 1.0,
+    "edram_refresh_duty_pct_85C": 0.0006309148264984228,
+    "vsa_orthogonal_M4_D16_snr_theory_dB": 25.8,
+    "taylor_imd2_noise_reduction_26T_vs_13T_x": 48.41723675840994
+  },
+  "total_wall_s": 15.855796899995767
+}

@@ -1,0 +1,690 @@
+{
+  "n_arrays": 105,
+  "size_kb": 158.1,
+  "arrays": {
+    "a1_fashion_mnist_W1": {
+      "shape": [
+        16,
+        32
+      ],
+      "dtype": "float64"
+    },
+    "a1_fashion_mnist_b1": {
+      "shape": [
+        16
+      ],
+      "dtype": "float64"
+    },
+    "a1_fashion_mnist_W2": {
+      "shape": [
+        10,
+        16
+      ],
+      "dtype": "float64"
+    },
+    "a1_fashion_mnist_b2": {
+      "shape": [
+        10
+      ],
+      "dtype": "float64"
+    },
+    "a1_fashion_mnist_mu32": {
+      "shape": [
+        32
+      ],
+      "dtype": "float64"
+    },
+    "a1_fashion_mnist_sd32": {
+      "shape": [
+        32
+      ],
+      "dtype": "float64"
+    },
+    "a1_fashion_mnist_dup_W1": {
+      "shape": [
+        16,
+        32
+      ],
+      "dtype": "float64"
+    },
+    "a1_fashion_mnist_dup_b1": {
+      "shape": [
+        16
+      ],
+      "dtype": "float64"
+    },
+    "a1_fashion_mnist_dup_W2": {
+      "shape": [
+        10,
+        16
+      ],
+      "dtype": "float64"
+    },
+    "a1_fashion_mnist_dup_b2": {
+      "shape": [
+        10
+      ],
+      "dtype": "float64"
+    },
+    "a1_fashion_mnist_vsa_protos": {
+      "shape": [
+        10,
+        32
+      ],
+      "dtype": "float64"
+    },
+    "a1_fashion_mnist_class_templates_8x8": {
+      "shape": [
+        10,
+        8,
+        8
+      ],
+      "dtype": "float64"
+    },
+    "a1_mnist_W1": {
+      "shape": [
+        16,
+        32
+      ],
+      "dtype": "float64"
+    },
+    "a1_mnist_b1": {
+      "shape": [
+        16
+      ],
+      "dtype": "float64"
+    },
+    "a1_mnist_W2": {
+      "shape": [
+        10,
+        16
+      ],
+      "dtype": "float64"
+    },
+    "a1_mnist_b2": {
+      "shape": [
+        10
+      ],
+      "dtype": "float64"
+    },
+    "a1_mnist_mu32": {
+      "shape": [
+        32
+      ],
+      "dtype": "float64"
+    },
+    "a1_mnist_sd32": {
+      "shape": [
+        32
+      ],
+      "dtype": "float64"
+    },
+    "a1_mnist_dup_W1": {
+      "shape": [
+        16,
+        32
+      ],
+      "dtype": "float64"
+    },
+    "a1_mnist_dup_b1": {
+      "shape": [
+        16
+      ],
+      "dtype": "float64"
+    },
+    "a1_mnist_dup_W2": {
+      "shape": [
+        10,
+        16
+      ],
+      "dtype": "float64"
+    },
+    "a1_mnist_dup_b2": {
+      "shape": [
+        10
+      ],
+      "dtype": "float64"
+    },
+    "a1_mnist_vsa_protos": {
+      "shape": [
+        10,
+        32
+      ],
+      "dtype": "float64"
+    },
+    "a1_mnist_class_templates_8x8": {
+      "shape": [
+        10,
+        8,
+        8
+      ],
+      "dtype": "float64"
+    },
+    "a1_uci_digits_W1": {
+      "shape": [
+        16,
+        32
+      ],
+      "dtype": "float64"
+    },
+    "a1_uci_digits_b1": {
+      "shape": [
+        16
+      ],
+      "dtype": "float64"
+    },
+    "a1_uci_digits_W2": {
+      "shape": [
+        10,
+        16
+      ],
+      "dtype": "float64"
+    },
+    "a1_uci_digits_b2": {
+      "shape": [
+        10
+      ],
+      "dtype": "float64"
+    },
+    "a1_uci_digits_mu32": {
+      "shape": [
+        32
+      ],
+      "dtype": "float64"
+    },
+    "a1_uci_digits_sd32": {
+      "shape": [
+        32
+      ],
+      "dtype": "float64"
+    },
+    "a1_uci_digits_dup_W1": {
+      "shape": [
+        16,
+        32
+      ],
+      "dtype": "float64"
+    },
+    "a1_uci_digits_dup_b1": {
+      "shape": [
+        16
+      ],
+      "dtype": "float64"
+    },
+    "a1_uci_digits_dup_W2": {
+      "shape": [
+        10,
+        16
+      ],
+      "dtype": "float64"
+    },
+    "a1_uci_digits_dup_b2": {
+      "shape": [
+        10
+      ],
+      "dtype": "float64"
+    },
+    "a1_uci_digits_vsa_protos": {
+      "shape": [
+        10,
+        32
+      ],
+      "dtype": "float64"
+    },
+    "a1_uci_digits_class_templates_8x8": {
+      "shape": [
+        10,
+        8,
+        8
+      ],
+      "dtype": "float64"
+    },
+    "fashion_mnist_mu64": {
+      "shape": [
+        64
+      ],
+      "dtype": "float64"
+    },
+    "fashion_mnist_sd64": {
+      "shape": [
+        64
+      ],
+      "dtype": "float64"
+    },
+    "fashion_mnist_M1_W": {
+      "shape": [
+        10,
+        32
+      ],
+      "dtype": "float64"
+    },
+    "fashion_mnist_M1_b": {
+      "shape": [
+        10
+      ],
+      "dtype": "float64"
+    },
+    "fashion_mnist_M5_OIM_EP_Gw_uS": {
+      "shape": [
+        10,
+        8
+      ],
+      "dtype": "float64"
+    },
+    "fashion_mnist_M2_HP_W1": {
+      "shape": [
+        16,
+        64
+      ],
+      "dtype": "float64"
+    },
+    "fashion_mnist_M2_HP_b1": {
+      "shape": [
+        16
+      ],
+      "dtype": "float64"
+    },
+    "fashion_mnist_M2_HP_W2": {
+      "shape": [
+        10,
+        16
+      ],
+      "dtype": "float64"
+    },
+    "fashion_mnist_M2_HP_b2": {
+      "shape": [
+        10
+      ],
+      "dtype": "float64"
+    },
+    "fashion_mnist_H2_bottleneck_W1": {
+      "shape": [
+        8,
+        32
+      ],
+      "dtype": "float64"
+    },
+    "fashion_mnist_H2_bottleneck_b1": {
+      "shape": [
+        8
+      ],
+      "dtype": "float64"
+    },
+    "fashion_mnist_H2_bottleneck_W2": {
+      "shape": [
+        10,
+        8
+      ],
+      "dtype": "float64"
+    },
+    "fashion_mnist_H2_bottleneck_b2": {
+      "shape": [
+        10
+      ],
+      "dtype": "float64"
+    },
+    "fashion_mnist_H2_OIM_EP_Gw_uS": {
+      "shape": [
+        10,
+        8
+      ],
+      "dtype": "float64"
+    },
+    "fashion_mnist_H3_spatial_W1": {
+      "shape": [
+        16,
+        32
+      ],
+      "dtype": "float64"
+    },
+    "fashion_mnist_H3_spatial_b1": {
+      "shape": [
+        16
+      ],
+      "dtype": "float64"
+    },
+    "fashion_mnist_H3_spatial_W2": {
+      "shape": [
+        10,
+        16
+      ],
+      "dtype": "float64"
+    },
+    "fashion_mnist_H3_spatial_b2": {
+      "shape": [
+        10
+      ],
+      "dtype": "float64"
+    },
+    "fashion_mnist_H3_mu32": {
+      "shape": [
+        32
+      ],
+      "dtype": "float64"
+    },
+    "fashion_mnist_H3_sd32": {
+      "shape": [
+        32
+      ],
+      "dtype": "float64"
+    },
+    "fashion_mnist_H3_predcode_protos_8x8": {
+      "shape": [
+        10,
+        64
+      ],
+      "dtype": "float64"
+    },
+    "fashion_mnist_H4_taskA_W1": {
+      "shape": [
+        16,
+        32
+      ],
+      "dtype": "float64"
+    },
+    "fashion_mnist_H4_taskA_b1": {
+      "shape": [
+        16
+      ],
+      "dtype": "float64"
+    },
+    "fashion_mnist_H4_taskA_W2": {
+      "shape": [
+        10,
+        16
+      ],
+      "dtype": "float64"
+    },
+    "fashion_mnist_H4_taskA_b2": {
+      "shape": [
+        10
+      ],
+      "dtype": "float64"
+    },
+    "fashion_mnist_H4_fisher_W1": {
+      "shape": [
+        16,
+        32
+      ],
+      "dtype": "float64"
+    },
+    "fashion_mnist_H4_fisher_W2": {
+      "shape": [
+        10,
+        16
+      ],
+      "dtype": "float64"
+    },
+    "mnist_mu64": {
+      "shape": [
+        64
+      ],
+      "dtype": "float64"
+    },
+    "mnist_sd64": {
+      "shape": [
+        64
+      ],
+      "dtype": "float64"
+    },
+    "mnist_M1_W": {
+      "shape": [
+        10,
+        32
+      ],
+      "dtype": "float64"
+    },
+    "mnist_M1_b": {
+      "shape": [
+        10
+      ],
+      "dtype": "float64"
+    },
+    "mnist_M5_OIM_EP_Gw_uS": {
+      "shape": [
+        10,
+        8
+      ],
+      "dtype": "float64"
+    },
+    "mnist_M2_HP_W1": {
+      "shape": [
+        16,
+        64
+      ],
+      "dtype": "float64"
+    },
+    "mnist_M2_HP_b1": {
+      "shape": [
+        16
+      ],
+      "dtype": "float64"
+    },
+    "mnist_M2_HP_W2": {
+      "shape": [
+        10,
+        16
+      ],
+      "dtype": "float64"
+    },
+    "mnist_M2_HP_b2": {
+      "shape": [
+        10
+      ],
+      "dtype": "float64"
+    },
+    "mnist_H2_bottleneck_W1": {
+      "shape": [
+        8,
+        32
+      ],
+      "dtype": "float64"
+    },
+    "mnist_H2_bottleneck_b1": {
+      "shape": [
+        8
+      ],
+      "dtype": "float64"
+    },
+    "mnist_H2_bottleneck_W2": {
+      "shape": [
+        10,
+        8
+      ],
+      "dtype": "float64"
+    },
+    "mnist_H2_bottleneck_b2": {
+      "shape": [
+        10
+      ],
+      "dtype": "float64"
+    },
+    "mnist_H2_OIM_EP_Gw_uS": {
+      "shape": [
+        10,
+        8
+      ],
+      "dtype": "float64"
+    },
+    "mnist_H3_spatial_W1": {
+      "shape": [
+        16,
+        32
+      ],
+      "dtype": "float64"
+    },
+    "mnist_H3_spatial_b1": {
+      "shape": [
+        16
+      ],
+      "dtype": "float64"
+    },
+    "mnist_H3_spatial_W2": {
+      "shape": [
+        10,
+        16
+      ],
+      "dtype": "float64"
+    },
+    "mnist_H3_spatial_b2": {
+      "shape": [
+        10
+      ],
+      "dtype": "float64"
+    },
+    "mnist_H3_mu32": {
+      "shape": [
+        32
+      ],
+      "dtype": "float64"
+    },
+    "mnist_H3_sd32": {
+      "shape": [
+        32
+      ],
+      "dtype": "float64"
+    },
+    "mnist_H3_predcode_protos_8x8": {
+      "shape": [
+        10,
+        64
+      ],
+      "dtype": "float64"
+    },
+    "mnist_H4_taskA_W1": {
+      "shape": [
+        16,
+        32
+      ],
+      "dtype": "float64"
+    },
+    "mnist_H4_taskA_b1": {
+      "shape": [
+        16
+      ],
+      "dtype": "float64"
+    },
+    "mnist_H4_taskA_W2": {
+      "shape": [
+        10,
+        16
+      ],
+      "dtype": "float64"
+    },
+    "mnist_H4_taskA_b2": {
+      "shape": [
+        10
+      ],
+      "dtype": "float64"
+    },
+    "mnist_H4_fisher_W1": {
+      "shape": [
+        16,
+        32
+      ],
+      "dtype": "float64"
+    },
+    "mnist_H4_fisher_W2": {
+      "shape": [
+        10,
+        16
+      ],
+      "dtype": "float64"
+    },
+    "uci_digits_mu64": {
+      "shape": [
+        64
+      ],
+      "dtype": "float64"
+    },
+    "uci_digits_sd64": {
+      "shape": [
+        64
+      ],
+      "dtype": "float64"
+    },
+    "uci_digits_M1_W": {
+      "shape": [
+        10,
+        32
+      ],
+      "dtype": "float64"
+    },
+    "uci_digits_M1_b": {
+      "shape": [
+        10
+      ],
+      "dtype": "float64"
+    },
+    "uci_digits_M5_OIM_EP_Gw_uS": {
+      "shape": [
+        10,
+        8
+      ],
+      "dtype": "float64"
+    },
+    "vowels_M2_W1": {
+      "shape": [
+        16,
+        10
+      ],
+      "dtype": "float64"
+    },
+    "vowels_M2_b1": {
+      "shape": [
+        16
+      ],
+      "dtype": "float64"
+    },
+    "vowels_M2_W2": {
+      "shape": [
+        7,
+        16
+      ],
+      "dtype": "float64"
+    },
+    "vowels_M2_b2": {
+      "shape": [
+        7
+      ],
+      "dtype": "float64"
+    },
+    "vowels_mu": {
+      "shape": [
+        10
+      ],
+      "dtype": "float64"
+    },
+    "vowels_sd": {
+      "shape": [
+        10
+      ],
+      "dtype": "float64"
+    },
+    "vowels_Alg8_W_res": {
+      "shape": [
+        16,
+        10
+      ],
+      "dtype": "float64"
+    },
+    "vowels_Alg8_v_drams": {
+      "shape": [
+        16
+      ],
+      "dtype": "float64"
+    },
+    "jeffress_7bin_w0_V": {
+      "shape": [
+        7
+      ],
+      "dtype": "float64"
+    },
+    "jeffress_7bin_w1_V": {
+      "shape": [
+        7
+      ],
+      "dtype": "float64"
+    }
+  }
+}

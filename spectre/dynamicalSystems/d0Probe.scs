@@ -1,0 +1,57 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 The Board of Regents of the University of Oklahoma
+// Software copyright license only; no express or implied patent rights granted.
+// See LICENSE and PATENT_NOTICE.md (OU Docket No. OU 2026-050).
+
+// Stage D0 probe: DC operating point, loop stability (iprobe), and pole-zero sweep.
+
+simulator lang=spectre
+global 0 vdd!
+parameters temperature=27
+
+include "<PATH_TO_TSMC_N16ADFP_SPICE_MODEL>/n16adfp_spice_model_v1d0_usage.scs" section=TTMacro_MOS_MOSCAP
+
+parameters vdd_val=0.90
+parameters vbias_val=0.50
+parameters vstim_val=0.35
+parameters vdram_val=0.90
+parameters vwl_val=1.25
+
+// 6T 3-stage astable ring oscillator with iprobe breaking net1 -> M0/M1 gates
+IPRB0 (net1 net1_g) iprobe
+M0  (net2  net1_g vdd! vdd!) pch_svt_mac l=16n nfin=2 w=58n multi=1 nf=1 sa=90n sb=90n
+M3  (net9  net2   vdd! vdd!) pch_svt_mac l=16n nfin=2 w=58n multi=1 nf=1 sa=90n sb=90n
+M4  (net1  net9   vdd! vdd!) pch_svt_mac l=16n nfin=2 w=58n multi=1 nf=1 sa=90n sb=90n
+M1  (net2  net1_g net8 0)    nch_svt_mac l=16n nfin=2 w=58n multi=1 nf=1 sa=90n sb=90n
+M2  (net9  net2   net8 0)    nch_svt_mac l=16n nfin=2 w=58n multi=1 nf=1 sa=90n sb=90n
+M5  (net1  net9   net8 0)    nch_svt_mac l=16n nfin=2 w=58n multi=1 nf=1 sa=90n sb=90n
+
+// 4T quad-state output buffer
+M6  (net26 net9  vdd!  vdd!) pch_svt_mac l=16n nfin=2 w=58n multi=1 nf=1 sa=90n sb=90n
+M7  (net26 net1  net15 0)    nch_svt_mac l=16n nfin=2 w=58n multi=1 nf=1 sa=90n sb=90n
+M8  (net15 net15 0     0)    nch_svt_mac l=16n nfin=2 w=58n multi=1 nf=1 sa=90n sb=90n
+M9  (net15 net39 0     0)    nch_svt_mac l=16n nfin=2 w=58n multi=1 nf=1 sa=90n sb=90n
+
+// 3T + 1C series-stacked tail ground shunt and eDRAM weight cell (transparent WL for DC/STB/PZ)
+M10 (net8  net43 net10 0) nch_svt_mac l=16n nfin=2 w=58n multi=1 nf=1 sa=90n sb=90n
+M12 (net10 net4  0     0) nch_svt_mac l=16n nfin=2 w=58n multi=1 nf=1 sa=90n sb=90n
+M11 (net4  net7  net5  0) nch_svt_mac l=16n nfin=2 w=58n multi=1 nf=1 sa=90n sb=90n
+C0  (net4  0) capacitor c=10f
+
+V3 (vdd!  0) vsource dc=vdd_val type=dc
+V0 (net39 0) vsource dc=vbias_val type=dc
+V2 (net43 0) vsource dc=vstim_val type=dc
+V1 (net5  0) vsource dc=vdram_val type=dc
+V4 (net7  0) vsource dc=vwl_val type=dc
+
+simulatorOptions options psfversion="1.4.0" reltol=1e-4 vabstol=1e-7 \
+    iabstol=1e-13 temp=27 tnom=27 scalem=1.0 scale=1.0 gmin=1e-12 rforce=1 \
+    maxnotes=5 maxwarns=5 digits=7 cols=100 pivrel=1e-3
+
+sweep_stim sweep param=vstim_val values=[0.00 0.05 0.10 0.15 0.20 0.25 0.30 0.35 0.42 0.65 0.90] {
+    dc_op dc
+    stb_op stb start=1k stop=500G dec=20 probe=IPRB0 localgnd=0
+    pz_op pz
+}
+
+save net1 net2 net9 net8 net10 net26 net15 net4

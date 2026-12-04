@@ -1,0 +1,299 @@
+{
+  "datasets": {
+    "fashion_mnist": {
+      "source": "torchvision.FashionMNIST (official 60k train, stratified 1000/10000 official test)",
+      "n_train": 60000,
+      "n_test_eval": 1000,
+      "class_names": [
+        "T-shirt",
+        "Trouser",
+        "Pullover",
+        "Dress",
+        "Coat",
+        "Sandal",
+        "Shirt",
+        "Sneaker",
+        "Bag",
+        "Boot"
+      ]
+    },
+    "mnist": {
+      "source": "torchvision.MNIST (official 60k train, stratified 1000/10000 official test)",
+      "n_train": 60000,
+      "n_test_eval": 1000,
+      "class_names": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ]
+    },
+    "uci_digits": {
+      "source": "sklearn.datasets.load_digits (UCI Optical Digits, 1257 train / 540 test)",
+      "n_train": 1257,
+      "n_test_eval": 540,
+      "class_names": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ]
+    },
+    "spoken_vowels": {
+      "name": "uci_deterding_vowels_7",
+      "source": "UCI / Deterding (1989) Real Spoken Vowels (OpenML v2, speaker-disjoint Train/Test split, 7 vowels)",
+      "n_train": 409,
+      "n_test": 221,
+      "vowel_names": [
+        "hAd",
+        "hEd",
+        "hId",
+        "hOd",
+        "hUd",
+        "hYd",
+        "had"
+      ],
+      "is_hillenbrand_exact": false
+    }
+  },
+  "fp64_ceilings": {
+    "fashion_mnist": {
+      "spatial_8x8_64": {
+        "linear_acc": 77.5,
+        "mlp32_acc": 80.9
+      },
+      "dct_32": {
+        "linear_acc": 78.0,
+        "mlp32_acc": 83.5
+      },
+      "dct_64": {
+        "linear_acc": 82.19999999999999,
+        "mlp32_acc": 84.39999999999999
+      }
+    },
+    "mnist": {
+      "spatial_8x8_64": {
+        "linear_acc": 90.7,
+        "mlp32_acc": 93.10000000000001
+      },
+      "dct_32": {
+        "linear_acc": 90.9,
+        "mlp32_acc": 94.6
+      },
+      "dct_64": {
+        "linear_acc": 91.8,
+        "mlp32_acc": 95.89999999999999
+      }
+    },
+    "uci_digits": {
+      "spatial_8x8_64": {
+        "linear_acc": 96.66666666666667,
+        "mlp32_acc": 94.62962962962963
+      },
+      "dct_32": {
+        "linear_acc": 94.81481481481482,
+        "mlp32_acc": 95.18518518518519
+      },
+      "dct_64": {
+        "linear_acc": 95.74074074074073,
+        "mlp32_acc": 95.55555555555556
+      }
+    }
+  },
+  "ode_smoke_gates": {
+    "mod6_d16": {
+      "vdd0.90_13T": {
+        "r2": 0.9945179996894951,
+        "nrmse_pct": 7.697477411854088,
+        "power_uw_cell": 25.289584395587116,
+        "energy_fj_sample": 1011.5833758285427,
+        "wall_s": 1.81830600000103
+      },
+      "vdd0.90_26T": {
+        "r2": 0.9971933719044334,
+        "nrmse_pct": 5.645703809447037,
+        "power_uw_cell": 25.295500118347018,
+        "energy_fj_sample": 2023.6400094778796,
+        "wall_s": 1.4077942999720108
+      },
+      "vdd0.75_13T": {
+        "r2": 0.997074983332927,
+        "nrmse_pct": 5.8913388748435445,
+        "power_uw_cell": 12.118670978860019,
+        "energy_fj_sample": 646.3291188733423,
+        "wall_s": 1.025380499981111
+      },
+      "vdd0.75_26T": {
+        "r2": 0.9989008546332735,
+        "nrmse_pct": 3.37112008632646,
+        "power_uw_cell": 12.12133782179985,
+        "energy_fj_sample": 1292.9427009936003,
+        "wall_s": 1.4572555999911856
+      },
+      "vdd0.60_13T": {
+        "r2": 0.9935319462301787,
+        "nrmse_pct": 10.421479941241994,
+        "power_uw_cell": 5.338773939224068,
+        "energy_fj_sample": 427.1019151368577,
+        "wall_s": 1.5107086999923922
+      },
+      "vdd0.60_26T": {
+        "r2": 0.9982269606191762,
+        "nrmse_pct": 4.256151950544104,
+        "power_uw_cell": 5.339295105383947,
+        "energy_fj_sample": 854.2872168592958,
+        "wall_s": 2.0771131000074092
+      }
+    },
+    "divnorm": {
+      "x0.25": {
+        "rms_in": 0.08870015681786661,
+        "rms_out": 0.23351986763580435,
+        "g_bus": 1.0038777165024904,
+        "g_m12": 1.0166217955668178
+      },
+      "x0.50": {
+        "rms_in": 0.17740031362683983,
+        "rms_out": 0.3553505461206685,
+        "g_bus": 0.7899810112309092,
+        "g_m12": 1.0285110884148752
+      },
+      "x1.00": {
+        "rms_in": 0.354800627249233,
+        "rms_out": 0.359999999998343,
+        "g_bus": 0.45514996508415195,
+        "g_m12": 0.8983443566326282
+      },
+      "x1.80": {
+        "rms_in": 0.6386411290467747,
+        "rms_out": 0.3599999999994886,
+        "g_bus": 0.36983965442982825,
+        "g_m12": 0.6173843165704327
+      },
+      "x2.50": {
+        "rms_in": 0.8870015681199699,
+        "rms_out": 0.35999999999973487,
+        "g_bus": 0.3555899056275973,
+        "g_m12": 0.46297625659869573
+      }
+    },
+    "pred_coding": {
+      "errs": [
+        0.0,
+        0.15,
+        0.35,
+        0.65,
+        1.0
+      ],
+      "xerr_ghz": [
+        0.0,
+        35.899363231888024,
+        42.54553646283914,
+        36.464766300446286,
+        39.33587945303262
+      ],
+      "bus_f0_mv": [
+        0.02514406852041013,
+        108.48640138327052,
+        150.3283702163448,
+        160.92556381116313,
+        153.87466833402007
+      ]
+    },
+    "ising_mrf_64spin": {
+      "raw_noisy_pixel_acc": 74.609375,
+      "configs": {
+        "fmnist_Rf24k_Rh48k": {
+          "raw_noisy_pix_acc": 74.609375,
+          "annealed_pix_acc": 69.7265625,
+          "static_pix_acc": 67.1875,
+          "gain_over_noisy_pp": -4.8828125,
+          "annealed_H_start": -237.82330035952907,
+          "annealed_H_end": -236.64390557820082,
+          "static_H_end": -239.041051250915,
+          "array_power_uw": 2683.691841672163,
+          "wall_s": 53.5774919000105
+        },
+        "mnist_Rf24k_Rh48k": {
+          "raw_noisy_pix_acc": 76.7578125,
+          "annealed_pix_acc": 76.5625,
+          "static_pix_acc": 80.2734375,
+          "gain_over_noisy_pp": -0.1953125,
+          "annealed_H_start": -242.2068827823888,
+          "annealed_H_end": -239.44743549177144,
+          "static_H_end": -242.80883871476377,
+          "array_power_uw": 2684.3930112926237,
+          "wall_s": 54.49487890000455
+        }
+      }
+    },
+    "cfc_26t": {
+      "item_r2": 0.9997844718244707,
+      "nrmse_pct": 1.4680877886873742,
+      "power_26t_uw": 68.38157706794172,
+      "fj_per_item": 18.804933693683974,
+      "throughput_gitems_s": 3.6363636363636362
+    },
+    "edram_85c": {
+      "temp_c": 85.0,
+      "retention": {
+        "bl0": {
+          "i_leak_pA": 628.2683306564896,
+          "tau_us": 14.325089393883227
+        },
+        "bl_mid_0p45": {
+          "i_leak_pA": 56.798282270409395,
+          "tau_us": 158.45549619180636
+        }
+      },
+      "midrail_boost_x": 11.06139667508577,
+      "sleep_w_v": [
+        0.9,
+        0.65,
+        0.45,
+        0.32,
+        0.22,
+        0.15
+      ],
+      "sleep_power_uw": [
+        43.352617648664044,
+        37.22215886944172,
+        13.484358003711094,
+        1.3006464514186649,
+        0.027555077365740137,
+        0.008757873960702975
+      ],
+      "sleep_freq_ghz": [
+        62.009322764735394,
+        54.84511009646491,
+        21.475565882007697,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "auto_sleep_cutoff_x": 4950.130344783384
+    },
+    "phaseprop": {
+      "f_lock_ghz": 63.7178044177598,
+      "span_deg": 253.57027366889355
+    },
+    "jeffress_52t": {
+      "match_V": 0.9708904485382092,
+      "distract_V": 0.02204338022402827,
+      "contrast_dB": 32.877840735469384
+    }
+  },
+  "total_wall_s": 150.38439570000628
+}

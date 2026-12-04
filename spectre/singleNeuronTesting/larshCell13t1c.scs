@@ -1,0 +1,52 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 The Board of Regents of the University of Oklahoma
+// Software copyright license only; no express or implied patent rights granted.
+// See LICENSE and PATENT_NOTICE.md (OU Docket No. OU 2026-050).
+
+// Canonical 13T + 1C Larsh Neuron subcircuit template (16 nm FinFET SVT).
+// Requires an independent TSMC N16ADFP PDK license; in your top-level testbench, add:
+//   include "<PATH_TO_TSMC_N16ADFP_SPICE_MODEL>/n16adfp_spice_model_v1d0_usage.scs" section=TTMacro_MOS_MOSCAP
+// Documented corner sections: TTMacro_MOS_MOSCAP, SSMacro_MOS_MOSCAP,
+// FFMacro_MOS_MOSCAP, LocalMCOnly_MOS_MOSCAP.
+//
+// Pin list:
+//   vddRail : Positive supply rail (nominal 0.9 V)
+//   gnd     : Ground / bulk reference (0 V)
+//   stim    : External stimulus voltage (gate of top series-stacked tail NMOS M10)
+//   bl      : Bit-line programming voltage for analog eDRAM weight
+//   wl      : Word-line write enable (nominal 1.2 V to 1.25 V during write)
+//   vbias   : Output buffer pull-down bleed bias (gate of M9, nominal 0.50 V)
+//   out     : Output spike waveform node (schematic net26)
+//   cap     : Internal eDRAM weight storage capacitor node (schematic net4, 10 fF)
+//   vgnd    : Ring-oscillator virtual ground node (schematic net8)
+//   n1      : Ring-oscillator stage-1 phase tap (schematic net1)
+//
+// Internal nodes:
+//   net2    : Ring-oscillator stage-2 node
+//   net9    : Ring-oscillator stage-3 node
+//   net15   : Output buffer source-degeneration return node
+//   net10   : Series-stacked tail mid-node between M10 and M12
+
+simulator lang=spectre
+
+subckt larshCell13t1c (vddRail gnd stim bl wl vbias out cap vgnd n1)
+    // 6T 3-stage astable ring oscillator (virtual ground = vgnd)
+    M0  (net2  n1    vddRail vddRail) pch_svt_mac l=16n nfin=2 w=58n multi=1 nf=1 sa=90n sb=90n
+    M3  (net9  net2  vddRail vddRail) pch_svt_mac l=16n nfin=2 w=58n multi=1 nf=1 sa=90n sb=90n
+    M4  (n1    net9  vddRail vddRail) pch_svt_mac l=16n nfin=2 w=58n multi=1 nf=1 sa=90n sb=90n
+    M1  (net2  n1    vgnd    gnd)     nch_svt_mac l=16n nfin=2 w=58n multi=1 nf=1 sa=90n sb=90n
+    M2  (net9  net2  vgnd    gnd)     nch_svt_mac l=16n nfin=2 w=58n multi=1 nf=1 sa=90n sb=90n
+    M5  (n1    net9  vgnd    gnd)     nch_svt_mac l=16n nfin=2 w=58n multi=1 nf=1 sa=90n sb=90n
+
+    // 4T quad-state output buffer
+    M6  (out   net9  vddRail vddRail) pch_svt_mac l=16n nfin=2 w=58n multi=1 nf=1 sa=90n sb=90n
+    M7  (out   n1    net15   gnd)     nch_svt_mac l=16n nfin=2 w=58n multi=1 nf=1 sa=90n sb=90n
+    M8  (net15 net15 gnd     gnd)     nch_svt_mac l=16n nfin=2 w=58n multi=1 nf=1 sa=90n sb=90n
+    M9  (net15 vbias gnd     gnd)     nch_svt_mac l=16n nfin=2 w=58n multi=1 nf=1 sa=90n sb=90n
+
+    // 3T + 1C series-stacked tail ground shunt and eDRAM weight cell
+    M10 (vgnd  stim  net10   gnd)     nch_svt_mac l=16n nfin=2 w=58n multi=1 nf=1 sa=90n sb=90n
+    M12 (net10 cap   gnd     gnd)     nch_svt_mac l=16n nfin=2 w=58n multi=1 nf=1 sa=90n sb=90n
+    M11 (cap   wl    bl      gnd)     nch_svt_mac l=16n nfin=2 w=58n multi=1 nf=1 sa=90n sb=90n
+    C0  (cap   gnd)  capacitor c=10f
+ends larshCell13t1c

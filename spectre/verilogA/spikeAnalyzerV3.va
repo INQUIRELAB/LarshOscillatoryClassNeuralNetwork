@@ -1,0 +1,84 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2026 The Board of Regents of the University of Oklahoma
+// Software copyright license only; no express or implied patent rights granted.
+// See LICENSE and PATENT_NOTICE.md (OU Docket No. OU 2026-050).
+
+`include "disciplines.vams"
+`include "constants.vams"
+
+// Counts output spikes and integrates both spike-gated and total energy after
+// the first stimulus arrival. Output frequency is scaled in GHz (1.0 V = 1.0 GHz)
+// to stay well below Spectre's node-voltage limit.
+
+module spikeAnalyzerV3 (vin, vinStim, pwr, vdd, spikeCountOut, totalEnergyOut, freqOut, totalConsumptionOut);
+    input vin, vinStim, pwr, vdd;
+    output spikeCountOut, totalEnergyOut, freqOut, totalConsumptionOut;
+    voltage vin, vinStim, pwr, vdd, spikeCountOut, totalEnergyOut, freqOut, totalConsumptionOut;
+
+    // Detection thresholds normalized to VDD (0.07 V / 0.9 V ~= 0.077778)
+    parameter real vthFactor = 0.077778 from (0:inf);
+    parameter real lowThFactor = 0.077778 from (0:inf);
+    parameter real stimTh = 0.1 from (0:inf);
+
+    integer inSpike;
+    integer count;
+    integer hasStarted;
+    real powerGated;
+    real stimActive;
+    real totalActiveTime;
+
+    analog begin
+        @(initial_step) begin
+            inSpike = 0;
+            count = 0;
+            hasStarted = 0;
+        end
+
+        // Latch measurement enable on the first stimulus crossing above stimTh
+        if (V(vinStim) > stimTh) begin
+            hasStarted = 1;
+        end
+
+        // Rising edge detection gated by active stimulus
+        @(cross(V(vin) - vthFactor * V(vdd), +1)) begin
+            if (V(vinStim) > stimTh) begin
+                if (inSpike == 0) begin
+                    inSpike = 1;
+                    count = count + 1;
+                end
+            end
+        end
+
+        // Falling edge marks end of spike interval
+        @(cross(V(vin) - lowThFactor * V(vdd), -1)) begin
+            if (inSpike == 1) begin
+                inSpike = 0;
+            end
+        end
+
+        if (inSpike == 1) begin
+            powerGated = V(pwr);
+        end else begin
+            powerGated = 0;
+        end
+
+        if (V(vinStim) > stimTh) begin
+            stimActive = 1.0;
+        end else begin
+            stimActive = 0.0;
+        end
+
+        // Hold integrators reset during DC/startup until hasStarted latches high
+        V(totalEnergyOut) <+ idt(powerGated, 0, !hasStarted);
+        V(totalConsumptionOut) <+ idt(V(pwr), 0, !hasStarted);
+        V(spikeCountOut) <+ count;
+
+        totalActiveTime = idt(stimActive, 0, !hasStarted);
+
+        if (totalActiveTime > 1e-12) begin
+            V(freqOut) <+ (count / totalActiveTime) * 1e-9;
+        end else begin
+            V(freqOut) <+ 0;
+        end
+    end
+endmodule

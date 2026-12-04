@@ -1,0 +1,499 @@
+{
+  "datasets": {
+    "fashion_mnist": {
+      "pareto_vdd": {
+        "vdd0.60_13T": {
+          "vdd": 0.6,
+          "differential_26t": false,
+          "acc": 77.5,
+          "n_core_transistors": 546,
+          "energy_fj_per_sample": 2241.1220101190506,
+          "power_uw_per_cell": 5.335576634146449
+        },
+        "vdd0.60_26T": {
+          "vdd": 0.6,
+          "differential_26t": true,
+          "acc": 85.0,
+          "n_core_transistors": 1092,
+          "energy_fj_per_sample": 4482.291953972902,
+          "power_uw_per_cell": 5.335743210239565
+        },
+        "vdd0.75_13T": {
+          "vdd": 0.75,
+          "differential_26t": false,
+          "acc": 82.5,
+          "n_core_transistors": 546,
+          "energy_fj_per_sample": 3395.7264804198876,
+          "power_uw_per_cell": 12.125784160798691
+        },
+        "vdd0.75_26T": {
+          "vdd": 0.75,
+          "differential_26t": true,
+          "acc": 81.66666666666667,
+          "n_core_transistors": 1092,
+          "energy_fj_per_sample": 6791.307712040263,
+          "power_uw_per_cell": 12.124947615764775
+        },
+        "vdd0.90_13T": {
+          "vdd": 0.9,
+          "differential_26t": false,
+          "acc": 76.66666666666667,
+          "n_core_transistors": 546,
+          "energy_fj_per_sample": 5311.531218113417,
+          "power_uw_per_cell": 25.29084600166616
+        },
+        "vdd0.90_26T": {
+          "vdd": 0.9,
+          "differential_26t": true,
+          "acc": 80.0,
+          "n_core_transistors": 1092,
+          "energy_fj_per_sample": 10623.182113289742,
+          "power_uw_per_cell": 25.29161430070306
+        }
+      },
+      "wiring_arrangements": {
+        "ArrA_Flat_FM_13T": {
+          "acc": 77.33333333333333,
+          "n_core_transistors": 4160,
+          "n_interlayer_wires": 32,
+          "energy_fj_per_sample": 2734.7067227777634
+        },
+        "ArrB_Mod6_13T_0p75V": {
+          "acc": 82.5,
+          "n_core_transistors": 546,
+          "n_interlayer_wires": 16,
+          "energy_fj_per_sample": 3395.7264804198876
+        },
+        "ArrC_Diff_26T_0p75V": {
+          "acc": 81.66666666666667,
+          "n_core_transistors": 1092,
+          "n_interlayer_wires": 16,
+          "energy_fj_per_sample": 6791.307712040263
+        },
+        "ArrD_CFC_SingleWire_Link": {
+          "acc": 81.66666666666667,
+          "acc_direct_40": 85.0,
+          "acc_direct_40_ref": 85.0,
+          "cfc_link_r2": 0.9989948229249397,
+          "n_core_transistors": 1118,
+          "n_interlayer_wires": 1,
+          "energy_fj_per_sample": 6955.06871215331
+        }
+      },
+      "incremental_ladder": [
+        {
+          "rung": "Layer 0: Bare 13T FM SNN (0.90 V)",
+          "families": "F1 (bare)",
+          "clean_acc": 80.0,
+          "contrast_acc": 50.83333333333334,
+          "noisy_p25_acc": 21.666666666666668,
+          "pelgrom_mc_acc": 31.38888888888889,
+          "continual_avg_acc": 57.0,
+          "ood_auroc_pct": 50.0,
+          "energy_fj_clean": 2735.2920557473403,
+          "core_transistors": 4160
+        },
+        {
+          "rung": "Layer 1: + Mod-6 K=8 & 26T Diff Pair",
+          "families": "F1 (dense + precision)",
+          "clean_acc": 80.0,
+          "contrast_acc": 49.5,
+          "noisy_p25_acc": 32.5,
+          "pelgrom_mc_acc": 66.8,
+          "continual_avg_acc": 57.0,
+          "ood_auroc_pct": 50.0,
+          "energy_fj_clean": 10623.182113289742,
+          "core_transistors": 1092
+        },
+        {
+          "rung": "Layer 2: + 0-T DivNorm & PredCode Shield",
+          "families": "F1 (cortical)",
+          "clean_acc": 80.0,
+          "contrast_acc": 78.0,
+          "noisy_p25_acc": 32.5,
+          "pelgrom_mc_acc": 66.8,
+          "continual_avg_acc": 57.0,
+          "ood_auroc_pct": 90.7825,
+          "energy_fj_clean": 10623.182113289742,
+          "core_transistors": 1131
+        },
+        {
+          "rung": "Layer 3: + Live FDM-MGD Self-Healing",
+          "families": "F1 + F2",
+          "clean_acc": 80.0,
+          "contrast_acc": 78.0,
+          "noisy_p25_acc": 32.5,
+          "pelgrom_mc_acc": 70.6,
+          "continual_avg_acc": 57.0,
+          "ood_auroc_pct": 90.7825,
+          "energy_fj_clean": 10623.182113289742,
+          "core_transistors": 1131
+        },
+        {
+          "rung": "Layer 4: + CFC, VSA, eDRAM EWC, & MetaVDD",
+          "families": "F1 + F2 (full memory)",
+          "clean_acc": 81.66666666666667,
+          "contrast_acc": 78.0,
+          "noisy_p25_acc": 32.5,
+          "pelgrom_mc_acc": 70.6,
+          "continual_avg_acc": 79.0,
+          "ood_auroc_pct": 90.7825,
+          "energy_fj_clean": 6791.307712040263,
+          "core_transistors": 1157
+        },
+        {
+          "rung": "Layer 5: + Annealed SHIL Ising (Larsh-Omni)",
+          "families": "F1 + F2 + F3 (+F4)",
+          "clean_acc": 81.66666666666667,
+          "contrast_acc": 78.0,
+          "noisy_p25_acc": 35.0,
+          "pelgrom_mc_acc": 70.6,
+          "continual_avg_acc": 79.0,
+          "ood_auroc_pct": 90.7825,
+          "energy_fj_clean": 6791.307712040263,
+          "energy_fj_mixed_stream": 9030.914224357357,
+          "core_transistors": 1989
+        }
+      ],
+      "leave_one_out_ablations": [
+        {
+          "removed": "-26T Diff Pair (revert to 13T)",
+          "clean_acc": 82.5,
+          "contrast_acc": 78.0,
+          "noisy_p25_acc": 35.0,
+          "pelgrom_mc_acc": 56.23,
+          "continual_avg_acc": 79.0,
+          "ood_auroc_pct": 90.7825,
+          "energy_fj_clean": 3395.7264804198876,
+          "primary_axis": "Clean & Fine-Class Precision"
+        },
+        {
+          "removed": "-0-T Divisive Norm (X_SHUNT)",
+          "clean_acc": 81.66666666666667,
+          "contrast_acc": 49.5,
+          "noisy_p25_acc": 35.0,
+          "pelgrom_mc_acc": 70.6,
+          "continual_avg_acc": 79.0,
+          "ood_auroc_pct": 90.7825,
+          "energy_fj_clean": 6791.307712040263,
+          "primary_axis": "Contrast Invariance (0.25x-2.5x)"
+        },
+        {
+          "removed": "-FDM-MGD Live Self-Healing",
+          "clean_acc": 81.66666666666667,
+          "contrast_acc": 78.0,
+          "noisy_p25_acc": 35.0,
+          "pelgrom_mc_acc": 66.8,
+          "continual_avg_acc": 79.0,
+          "ood_auroc_pct": 90.7825,
+          "energy_fj_clean": 6791.307712040263,
+          "primary_axis": "16 nm Pelgrom Silicon Yield"
+        },
+        {
+          "removed": "-10 fF eDRAM Selective EWC",
+          "clean_acc": 81.66666666666667,
+          "contrast_acc": 78.0,
+          "noisy_p25_acc": 35.0,
+          "pelgrom_mc_acc": 70.6,
+          "continual_avg_acc": 57.0,
+          "ood_auroc_pct": 90.7825,
+          "energy_fj_clean": 6791.307712040263,
+          "primary_axis": "Continual Split Retention (0-4->5-9)"
+        },
+        {
+          "removed": "-SHIL Ising Denoiser (Bypass)",
+          "clean_acc": 81.66666666666667,
+          "contrast_acc": 78.0,
+          "noisy_p25_acc": 32.5,
+          "pelgrom_mc_acc": 70.6,
+          "continual_avg_acc": 79.0,
+          "ood_auroc_pct": 90.7825,
+          "energy_fj_clean": 6791.307712040263,
+          "primary_axis": "Corrupted Image Restoration (p=25%)"
+        },
+        {
+          "removed": "-SHIL Annealing (Static SHIL)",
+          "clean_acc": 81.66666666666667,
+          "contrast_acc": 78.0,
+          "noisy_p25_acc": 42.5,
+          "pelgrom_mc_acc": 70.6,
+          "continual_avg_acc": 79.0,
+          "ood_auroc_pct": 90.7825,
+          "energy_fj_clean": 6791.307712040263,
+          "primary_axis": "Global vs Local-Minima Ising Escape"
+        },
+        {
+          "removed": "-0-T Predictive Coding Shield",
+          "clean_acc": 81.66666666666667,
+          "contrast_acc": 78.0,
+          "noisy_p25_acc": 35.0,
+          "pelgrom_mc_acc": 70.6,
+          "continual_avg_acc": 79.0,
+          "ood_auroc_pct": 50.0,
+          "energy_fj_clean": 17989.340273625727,
+          "primary_axis": "OOD Anomaly AUROC & Gated Energy"
+        },
+        {
+          "removed": "-VDD Metaplasticity (Pin 0.90 V)",
+          "clean_acc": 80.0,
+          "contrast_acc": 78.0,
+          "noisy_p25_acc": 35.0,
+          "pelgrom_mc_acc": 70.6,
+          "continual_avg_acc": 79.0,
+          "ood_auroc_pct": 90.7825,
+          "energy_fj_clean": 10623.182113289742,
+          "primary_axis": "Active Inference Energy (fJ)"
+        }
+      ]
+    },
+    "mnist": {
+      "pareto_vdd": {
+        "vdd0.60_13T": {
+          "vdd": 0.6,
+          "differential_26t": false,
+          "acc": 80.83333333333333,
+          "n_core_transistors": 546,
+          "energy_fj_per_sample": 2241.2093129324335,
+          "power_uw_per_cell": 5.33567527953311
+        },
+        "vdd0.60_26T": {
+          "vdd": 0.6,
+          "differential_26t": true,
+          "acc": 86.66666666666667,
+          "n_core_transistors": 1092,
+          "energy_fj_per_sample": 4482.457309602785,
+          "power_uw_per_cell": 5.335937549979917
+        },
+        "vdd0.75_13T": {
+          "vdd": 0.75,
+          "differential_26t": false,
+          "acc": 81.66666666666667,
+          "n_core_transistors": 546,
+          "energy_fj_per_sample": 3396.0237956788715,
+          "power_uw_per_cell": 12.1296664807939
+        },
+        "vdd0.75_26T": {
+          "vdd": 0.75,
+          "differential_26t": true,
+          "acc": 89.16666666666667,
+          "n_core_transistors": 1092,
+          "energy_fj_per_sample": 6791.423725830547,
+          "power_uw_per_cell": 12.126792628328548
+        },
+        "vdd0.90_13T": {
+          "vdd": 0.9,
+          "differential_26t": false,
+          "acc": 82.5,
+          "n_core_transistors": 546,
+          "energy_fj_per_sample": 5311.000146302865,
+          "power_uw_per_cell": 25.286910168321697
+        },
+        "vdd0.90_26T": {
+          "vdd": 0.9,
+          "differential_26t": true,
+          "acc": 84.16666666666667,
+          "n_core_transistors": 1092,
+          "energy_fj_per_sample": 10622.840773650536,
+          "power_uw_per_cell": 25.29138222921658
+        }
+      },
+      "wiring_arrangements": {
+        "ArrA_Flat_FM_13T": {
+          "acc": 84.0,
+          "n_core_transistors": 4160,
+          "n_interlayer_wires": 32,
+          "energy_fj_per_sample": 2732.6894115445903
+        },
+        "ArrB_Mod6_13T_0p75V": {
+          "acc": 81.66666666666667,
+          "n_core_transistors": 546,
+          "n_interlayer_wires": 16,
+          "energy_fj_per_sample": 3396.0237956788715
+        },
+        "ArrC_Diff_26T_0p75V": {
+          "acc": 89.16666666666667,
+          "n_core_transistors": 1092,
+          "n_interlayer_wires": 16,
+          "energy_fj_per_sample": 6791.423725830547
+        },
+        "ArrD_CFC_SingleWire_Link": {
+          "acc": 84.16666666666667,
+          "acc_direct_40": 92.5,
+          "acc_direct_40_ref": 97.5,
+          "cfc_link_r2": 0.9988186869497687,
+          "n_core_transistors": 1118,
+          "n_interlayer_wires": 1,
+          "energy_fj_per_sample": 6955.213553171001
+        }
+      },
+      "incremental_ladder": [
+        {
+          "rung": "Layer 0: Bare 13T FM SNN (0.90 V)",
+          "families": "F1 (bare)",
+          "clean_acc": 82.5,
+          "contrast_acc": 61.25000000000001,
+          "noisy_p25_acc": 17.5,
+          "pelgrom_mc_acc": 22.5,
+          "continual_avg_acc": 69.0,
+          "ood_auroc_pct": 50.0,
+          "energy_fj_clean": 2734.0558847757065,
+          "core_transistors": 4160
+        },
+        {
+          "rung": "Layer 1: + Mod-6 K=8 & 26T Diff Pair",
+          "families": "F1 (dense + precision)",
+          "clean_acc": 84.16666666666667,
+          "contrast_acc": 48.5,
+          "noisy_p25_acc": 22.5,
+          "pelgrom_mc_acc": 70.2,
+          "continual_avg_acc": 69.0,
+          "ood_auroc_pct": 50.0,
+          "energy_fj_clean": 10622.840773650536,
+          "core_transistors": 1092
+        },
+        {
+          "rung": "Layer 2: + 0-T DivNorm & PredCode Shield",
+          "families": "F1 (cortical)",
+          "clean_acc": 84.16666666666667,
+          "contrast_acc": 84.0,
+          "noisy_p25_acc": 22.5,
+          "pelgrom_mc_acc": 70.2,
+          "continual_avg_acc": 69.0,
+          "ood_auroc_pct": 92.3925,
+          "energy_fj_clean": 10622.840773650536,
+          "core_transistors": 1131
+        },
+        {
+          "rung": "Layer 3: + Live FDM-MGD Self-Healing",
+          "families": "F1 + F2",
+          "clean_acc": 84.16666666666667,
+          "contrast_acc": 84.0,
+          "noisy_p25_acc": 22.5,
+          "pelgrom_mc_acc": 74.0,
+          "continual_avg_acc": 69.0,
+          "ood_auroc_pct": 92.3925,
+          "energy_fj_clean": 10622.840773650536,
+          "core_transistors": 1131
+        },
+        {
+          "rung": "Layer 4: + CFC, VSA, eDRAM EWC, & MetaVDD",
+          "families": "F1 + F2 (full memory)",
+          "clean_acc": 89.16666666666667,
+          "contrast_acc": 84.0,
+          "noisy_p25_acc": 22.5,
+          "pelgrom_mc_acc": 74.0,
+          "continual_avg_acc": 86.0,
+          "ood_auroc_pct": 92.3925,
+          "energy_fj_clean": 6791.423725830547,
+          "core_transistors": 1157
+        },
+        {
+          "rung": "Layer 5: + Annealed SHIL Ising (Larsh-Omni)",
+          "families": "F1 + F2 + F3 (+F4)",
+          "clean_acc": 89.16666666666667,
+          "contrast_acc": 84.0,
+          "noisy_p25_acc": 25.0,
+          "pelgrom_mc_acc": 74.0,
+          "continual_avg_acc": 86.0,
+          "ood_auroc_pct": 92.3925,
+          "energy_fj_clean": 6791.423725830547,
+          "energy_fj_mixed_stream": 9030.818799623612,
+          "core_transistors": 1989
+        }
+      ],
+      "leave_one_out_ablations": [
+        {
+          "removed": "-26T Diff Pair (revert to 13T)",
+          "clean_acc": 81.66666666666667,
+          "contrast_acc": 76.5,
+          "noisy_p25_acc": 17.5,
+          "pelgrom_mc_acc": 58.89666666666667,
+          "continual_avg_acc": 78.5,
+          "ood_auroc_pct": 92.3925,
+          "energy_fj_clean": 3396.0237956788715,
+          "primary_axis": "Clean & Fine-Class Precision"
+        },
+        {
+          "removed": "-0-T Divisive Norm (X_SHUNT)",
+          "clean_acc": 89.16666666666667,
+          "contrast_acc": 48.5,
+          "noisy_p25_acc": 25.0,
+          "pelgrom_mc_acc": 74.0,
+          "continual_avg_acc": 86.0,
+          "ood_auroc_pct": 92.3925,
+          "energy_fj_clean": 6791.423725830547,
+          "primary_axis": "Contrast Invariance (0.25x-2.5x)"
+        },
+        {
+          "removed": "-FDM-MGD Live Self-Healing",
+          "clean_acc": 89.16666666666667,
+          "contrast_acc": 84.0,
+          "noisy_p25_acc": 25.0,
+          "pelgrom_mc_acc": 70.2,
+          "continual_avg_acc": 86.0,
+          "ood_auroc_pct": 92.3925,
+          "energy_fj_clean": 6791.423725830547,
+          "primary_axis": "16 nm Pelgrom Silicon Yield"
+        },
+        {
+          "removed": "-10 fF eDRAM Selective EWC",
+          "clean_acc": 89.16666666666667,
+          "contrast_acc": 84.0,
+          "noisy_p25_acc": 25.0,
+          "pelgrom_mc_acc": 74.0,
+          "continual_avg_acc": 69.0,
+          "ood_auroc_pct": 92.3925,
+          "energy_fj_clean": 6791.423725830547,
+          "primary_axis": "Continual Split Retention (0-4->5-9)"
+        },
+        {
+          "removed": "-SHIL Ising Denoiser (Bypass)",
+          "clean_acc": 89.16666666666667,
+          "contrast_acc": 84.0,
+          "noisy_p25_acc": 22.5,
+          "pelgrom_mc_acc": 74.0,
+          "continual_avg_acc": 86.0,
+          "ood_auroc_pct": 92.3925,
+          "energy_fj_clean": 6791.423725830547,
+          "primary_axis": "Corrupted Image Restoration (p=25%)"
+        },
+        {
+          "removed": "-SHIL Annealing (Static SHIL)",
+          "clean_acc": 89.16666666666667,
+          "contrast_acc": 84.0,
+          "noisy_p25_acc": 15.0,
+          "pelgrom_mc_acc": 74.0,
+          "continual_avg_acc": 86.0,
+          "ood_auroc_pct": 92.3925,
+          "energy_fj_clean": 6791.423725830547,
+          "primary_axis": "Global vs Local-Minima Ising Escape"
+        },
+        {
+          "removed": "-0-T Predictive Coding Shield",
+          "clean_acc": 89.16666666666667,
+          "contrast_acc": 84.0,
+          "noisy_p25_acc": 25.0,
+          "pelgrom_mc_acc": 74.0,
+          "continual_avg_acc": 86.0,
+          "ood_auroc_pct": 50.0,
+          "energy_fj_clean": 17988.399094795877,
+          "primary_axis": "OOD Anomaly AUROC & Gated Energy"
+        },
+        {
+          "removed": "-VDD Metaplasticity (Pin 0.90 V)",
+          "clean_acc": 84.16666666666667,
+          "contrast_acc": 84.0,
+          "noisy_p25_acc": 25.0,
+          "pelgrom_mc_acc": 74.0,
+          "continual_avg_acc": 86.0,
+          "ood_auroc_pct": 92.3925,
+          "energy_fj_clean": 10622.840773650536,
+          "primary_axis": "Active Inference Energy (fJ)"
+        }
+      ]
+    }
+  },
+  "wall_s_fashion_local": 655.5606370999885,
+  "wall_s_mnist_remote": 717.7430615019985,
+  "total_wall_s": 717.7430615019985
+}

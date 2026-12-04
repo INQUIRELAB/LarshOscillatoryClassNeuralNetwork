@@ -1,0 +1,78 @@
+{
+  "all_pass": true,
+  "tests": [
+    {
+      "name": "single_neuron",
+      "method": "trbdf2",
+      "diff_nb_np": 5.551115123125783e-15,
+      "diff_nb_th": 1.1435297153639112e-14,
+      "diff_np_th": 7.382983113757291e-15,
+      "tol": 1e-08,
+      "passed": true
+    },
+    {
+      "name": "single_neuron",
+      "method": "rk4",
+      "diff_nb_np": 7.549516567451064e-15,
+      "diff_nb_th": 7.549516567451064e-15,
+      "diff_np_th": 6.661338147750939e-16,
+      "tol": 1e-10,
+      "passed": true
+    },
+    {
+      "name": "vdd_shil_and_vbias_am",
+      "method": "trbdf2",
+      "diff_nb_np": 6.217248937900877e-15,
+      "diff_nb_th": 1.2989609388114332e-14,
+      "diff_np_th": 1.6819878823071122e-14,
+      "tol": 1e-08,
+      "passed": true
+    },
+    {
+      "name": "multibus_schur_cascade",
+      "method": "trbdf2",
+      "diff_nb_np": 7.01168806349628e-09,
+      "diff_nb_th": 7.011676628199126e-09,
+      "diff_np_th": 3.708144902248023e-14,
+      "tol": 1e-08,
+      "passed": true
+    },
+    {
+      "name": "ac_couplers_ring_inj_shunt",
+      "method": "trbdf2",
+      "diff_nb_np": 2.7028662641370715e-10,
+      "diff_nb_th": 2.7028623783564854e-10,
+      "diff_np_th": 6.106226635438361e-15,
+      "tol": 1e-08,
+      "passed": true
+    },
+    {
+      "name": "rc_pureC_and_T_summer",
+      "method": "trbdf2",
+      "diff_nb_np": 2.369856533235293e-10,
+      "diff_nb_th": 2.6711749478991464e-10,
+      "diff_np_th": 3.013184146638537e-11,
+      "tol": 1e-08,
+      "passed": true
+    },
+    {
+      "name": "mc_mismatch_wl_85C_gidl",
+      "method": "trbdf2",
+      "diff_nb_np": 2.0039525594484076e-14,
+      "diff_nb_th": 2.1294671581628677e-10,
+      "diff_np_th": 2.1296675534188125e-10,
+      "tol": 1e-08,
+      "passed": true
+    },
+    {
+      "name": "numba_parallel_uncoupled",
+      "diff": 6.195963209165711e-08,
+      "passed": true
+    },
+    {
+      "name": "numba_parallel_coupled_ensemble",
+      "diff": 0.0,
+      "passed": true
+    }
+  ]
+}
